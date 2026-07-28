@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ author_profile.user.username }}'s Profile{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                {% if author_profile.profile_pic %}
+                    <img src="{{ author_profile.profile_pic.url }}" class="rounded-circle img-fluid mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                {% else %}
+                    <img src="https://via.placeholder.com/150" class="rounded-circle img-fluid mb-3">
+                {% endif %}
+                <h4>{{ author_profile.user.username }}</h4>
+                <p class="text-muted text-capitalize">{{ author_profile.role }}</p>
+                <p>{{ author_profile.bio }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h3>Posts by {{ author_profile.user.username }}</h3>
+        <hr>
+        {% for post in author_posts %}
+            <div class="card mb-3">
+                <div class="row g-0">
+                    {% if post.featured_image %}
+                        <div class="col-md-4">
+                            <img src="{{ post.featured_image.url }}" class="img-fluid rounded-start" alt="..." style="height: 100%; object-fit: cover;">
+                        </div>
+                    {% endif %}
+                    <div class="col-md-{% if post.featured_image %}8{% else %}12{% endif %}">
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h5>
+                            <p class="card-text text-muted small">
+                                in {{ post.category.name }} on {{ post.created_at|date:"M d, Y" }}
+                            </p>
+                            <p class="card-text">{{ post.content|truncatewords:20 }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>This author hasn't published any posts yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

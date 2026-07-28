@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Delete Post{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3>Delete Post</h3>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the post "{{ object.title }}"?</p>
+                <form method="POST">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Confirm Delete</button>
+                    <a href="{% url 'post_detail' object.slug %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

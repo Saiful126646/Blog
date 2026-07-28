@@ -1,0 +1,15 @@
+# Byte-code files
+*.pyc
+__pycache__/
+
+# IDE-specific files
+.vscode/
+
+# Environment variables
+.env
+
+# Database
+db.sqlite3
+
+# Media files
+media/
